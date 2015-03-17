@@ -1,7 +1,7 @@
 ## [Wiki Home](CellBlender.md) ##
 
-  * **[Terminology](Terminology.md)**
-  * **[Blender Tips](BlenderTips.md)**
+  * **[Terminology](Terminology)**
+  * **[Blender Tips](BlenderTips)**
   * **[CellBlender Build System](CellBlenderMakeFile.md)**
   * **[WindowsDevelopment](WindowsDevelopment.md)**
   * **[UsefulLinks](UsefulLinks.md)**
