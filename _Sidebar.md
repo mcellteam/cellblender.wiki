@@ -2,9 +2,9 @@
 
   * **[Terminology](Terminology)**
   * **[Blender Tips](BlenderTips)**
-  * **[CellBlender Build System](CellBlenderMakeFile.md)**
-  * **[WindowsDevelopment](WindowsDevelopment.md)**
-  * **[UsefulLinks](UsefulLinks.md)**
+  * **[CellBlender Build System](CellBlender-MakeFile)**
+  * **[WindowsDevelopment](WindowsDevelopment)**
+  * **[UsefulLinks](UsefulLinks)**
 
 
 ---
