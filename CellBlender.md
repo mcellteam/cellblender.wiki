@@ -16,9 +16,9 @@ CellBlender development is supported by the NIGMS-funded (P41GM103712) National 
 
 # Handy Wiki Pages #
 
-  * [Terminology](Terminology.md)
-  * [libMCell](libMCell.md)
-  * [Helpful Blender Tips](BlenderTips.md)
+  * [Terminology](Terminology)
+  * [libMCell](libMCell)
+  * [Helpful Blender Tips](BlenderTips)
 
 # External Links #
 
