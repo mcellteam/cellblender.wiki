@@ -3,8 +3,8 @@
   * **[Terminology](Terminology)**
   * **[Blender Tips](Blender-Tips)**
   * **[CellBlender Build System](CellBlender-MakeFile)**
-  * **[WindowsDevelopment](WindowsDevelopment)**
-  * **[UsefulLinks](Useful-Links)**
+  * **[Windows Development](WindowsDevelopment)**
+  * **[Useful Links](Useful-Links)**
 
 
 ---
