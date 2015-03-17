@@ -1,4 +1,4 @@
-## [Wiki Home](CellBlender.md) ##
+## [Wiki Home](CellBlender) ##
 
   * **[Terminology](Terminology)**
   * **[Blender Tips](Blender-Tips)**
