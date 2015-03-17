@@ -12,8 +12,6 @@ CellBlender development is supported by the NIGMS-funded (P41GM103712) National 
 
 **[Download CellBlender - Released Versions](http://mmbios.org/index.php/cellblender-all)**
 
-**[Download CellBlender - Development Versions](https://code.google.com/p/cellblender/source/browse/cellblender.zip) (save as a .zip file)**
-
 # Handy Wiki Pages #
 
   * [Terminology](Terminology)
