@@ -132,3 +132,45 @@ Here are the 3 Data Model functions for the MCellReactionProperty itself:
             print ( "check_properties_after_building not implemented for " + str(self) )
 
 As with the earlier example, the "build_data_model_from_properties" function creates a dictionary containing an entry for each CellBlender Property and the "build_properties_from_data_model" function reverses this process. Note that the "build_properties_from_data_model" first checks the version of the data model and upgrades it as needed to bring it up to the currently expected values for the current addon.
+
+So the adding or changing CellBlender properties involves changing the Property definitions themselves and then updating the functions that store them in the data model and restore them from ALL previous versions of the data model.
+
+At this time (May 7th, 2015) we haven't made a lot of changes to the Data Model, so there aren't good examples showing how the data model would be "upgraded" in the "build_properties_from_data_model" function. However, the following small example shows the process
+
+    def build_properties_from_data_model ( self, context, dm ):
+            """Convert any current or previous data model into a Blender Property representation for this version of the application"""
+            # First update the data model as needed
+            if not ('data_model_version' in dm):
+                # Must have opened a file prior to this data model / versioning system
+                dm['data_model_version'] = "DM_2014_12_20_1651"
+
+            if dm['data_model_version'] == "DM_2014_12_20_1651":
+                # Add the volume to the Data Model
+                print ( "Adding Volume to the data model" )
+                dm['volume'] = 1.0
+                dm['data_model_version'] = "DM_2014_12_20_1739"
+
+            if dm['data_model_version'] == "DM_2014_12_20_1739":
+                # Change the volume representation to 3 dimensions
+                print ( "Change the volume to x, y, z" )
+                # We only know the volume, so use cube root of volume for each side:
+                l = pow(dm['volume'],1.0/3.0)
+                dm['len_x'] = l;
+                dm['len_y'] = l;
+                dm['len_z'] = l;
+                # Get rid of the old volume from the data model (also not in this property group)
+                dm.pop('volume')
+                dm['data_model_version'] = "DM_2014_12_20_1747"
+
+            if dm['data_model_version'] != "DM_2014_12_20_1747":
+                print ( "Error: Unable to upgrade AppPropertyGroup data model to current version." )
+            
+            else:
+                # Now convert the updated Data Model into Blender's Properties for the current version
+                print ( "Overwriting properites based on data in the data model dictionary" )
+                #self.init_properties()  # This might be used if we needed to set defaults first
+                self.lenx = dm['len_x'];
+                self.leny = dm['len_y'];
+                self.lenz = dm['len_z'];
+                self.versions_match = True
+                print ( "Done overwriting properites based on data in the data model dictionary" )
