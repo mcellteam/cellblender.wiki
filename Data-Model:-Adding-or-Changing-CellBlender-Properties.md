@@ -130,3 +130,5 @@ Here are the 3 Data Model functions for the MCellReactionProperty itself:
 
         def check_properties_after_building ( self, context ):
             print ( "check_properties_after_building not implemented for " + str(self) )
+
+As with the earlier example, the "build_data_model_from_properties" function creates a dictionary containing an entry for each CellBlender Property and the "build_properties_from_data_model" function reverses this process. Note that the "build_properties_from_data_model" first checks the version of the data model and upgrades it as needed to bring it up to the currently expected values for the current addon.
