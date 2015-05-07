@@ -135,7 +135,14 @@ As with the earlier example, the "build_data_model_from_properties" function cre
 
 So the adding or changing CellBlender properties involves changing the Property definitions themselves and then updating the functions that store them in the data model and restore them from ALL previous versions of the data model.
 
-At this time (May 7th, 2015) we haven't made a lot of changes to the Data Model, so there aren't good examples showing how the data model would be "upgraded" in the "build_properties_from_data_model" function. However, the following small example shows the process
+At this time (May 7th, 2015) we haven't made a lot of changes to the Data Model, so there aren't good examples showing how the data model would be "upgraded" in the "build_properties_from_data_model" functions of CellBlender itself. However, the following small example shows the process in an imaginary scenario.
+
+In this example, there are 
+
+1. No data model at all
+2. A data model representing a quantity as a volume
+3. A data model representing the volume as lengths in x, y, and z.
+
 
     def build_properties_from_data_model ( self, context, dm ):
             """Convert any current or previous data model into a Blender Property representation for this version of the application"""
