@@ -33,3 +33,57 @@ Once constructed (and saved), this Data Model dictionary can be used to rebuild 
 
 These two functions ("build_data_model_from_properties" and "build_properties_from_data_model") form the bulk of the work needed to support the Data Model within CellBlender. However, there is one other function that may be needed in some special cases called "check_properties_after_building". For most components, this function does nothing, but there may be cases where additional "cleanup" is needed after building the CellBlender Property database. When such cleanup is needed, it is placed in that function.
 
+To make this more concrete, here are those three functions for the MCellReactionsPropertyGroup:
+
+    class MCellReactionsPropertyGroup(bpy.types.PropertyGroup):
+        reaction_list = CollectionProperty(
+            type=MCellReactionProperty, name="Reaction List")
+        active_rxn_index = IntProperty(name="Active Reaction Index", default=0)
+        reaction_name_list = CollectionProperty(
+            type=MCellStringProperty, name="Reaction Name List")
+        # plot_command = StringProperty(name="", default="")      # TODO: This may not be needed ... check on it
+
+        def build_data_model_from_properties ( self, context ):
+            print ( "Reaction List building Data Model" )
+            react_dm = {}
+            react_dm['data_model_version'] = "DM_2014_10_24_1638"
+            react_list = []
+            for r in self.reaction_list:
+                react_list.append ( r.build_data_model_from_properties(context) )
+            react_dm['reaction_list'] = react_list
+            return react_dm
+
+        def build_properties_from_data_model ( self, context, dm ):
+
+            # Upgrade the data model as needed
+            if not ('data_model_version' in dm):
+                # Make changes to move from unversioned to DM_2014_10_24_1638
+                dm['data_model_version'] = "DM_2014_10_24_1638"
+
+            if dm['data_model_version'] != "DM_2014_10_24_1638":
+                print ( "Error: Unable to upgrade MCellReactionsPropertyGroup data model to current version." )
+
+            while len(self.reaction_list) > 0:
+                self.reaction_list.remove(0)
+            if "reaction_list" in dm:
+                for r in dm["reaction_list"]:
+                    self.reaction_list.add()
+                    self.active_rxn_index = len(self.reaction_list)-1
+                    rxn = self.reaction_list[self.active_rxn_index]
+                    rxn.init_properties(context.scene.mcell.parameter_system)
+                    rxn.build_properties_from_data_model ( context, r )
+
+        def check_properties_after_building ( self, context ):
+            print ( "check_properties_after_building not implemented for " + str(self) )
+
+        def remove_properties ( self, context ):
+            print ( "Removing all Reaction Properties..." )
+            for item in self.reaction_list:
+                item.remove_properties(context)
+            self.reaction_list.clear()
+            for item in self.reaction_name_list:
+                item.remove_properties(context)
+            self.reaction_name_list.clear()
+            self.active_rxn_index = 0
+            print ( "Done removing all Reaction Properties." )
+
