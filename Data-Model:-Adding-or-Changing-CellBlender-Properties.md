@@ -4,26 +4,26 @@ So the "top level" MCell object knows how to store and retrieve its own properti
 
 The result of this hierarchical delegation tends to be dictionaries containing primitives, lists, and other dictionaries. This might be represented as:
 
-MCell = {
-  MoleculeList = [
-     Molecule = {
-       Name = "A"
-       DiffusionConstant = 1e-7
-       Color = {
-         Red = 1.0
-         Green = 1.0
-         Blue = 0.2
-       }
-     }
-     Molecule = {
-       Name = "B"
-       DiffusionConstant = 0
-       Color = {
-         Red = 0.1
-         Green = 1.0
-         Blue = 0.3
-       }
-     }
-   ]
-}
+`MCell = {`
+  `MoleculeList = [`
+     `Molecule = {`
+       `Name = "A"`
+       `DiffusionConstant = 1e-7`
+       `Color = {`
+         `Red = 1.0`
+         `Green = 1.0`
+         `Blue = 0.2`
+       `}`
+     `}`
+     `Molecule = {`
+       `Name = "B"`
+       `DiffusionConstant = 0`
+       `Color = {`
+         `Red = 0.1`
+         `Green = 1.0`
+         `Blue = 0.3`
+       `}`
+     `}`
+   `]`
+`}`
 
