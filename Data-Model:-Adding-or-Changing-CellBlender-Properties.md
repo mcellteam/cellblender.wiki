@@ -157,7 +157,9 @@ Here's the actual code:
 
     def build_properties_from_data_model ( self, context, dm ):
             """Convert any current or previous data model into a Blender Property representation for this version of the application"""
+
             # First update the data model as needed
+
             if not ('data_model_version' in dm):
                 # Must have opened a file prior to this data model / versioning system
                 dm['data_model_version'] = "DM_2014_12_20_1651"
@@ -179,6 +181,8 @@ Here's the actual code:
                 # Get rid of the old volume from the data model (also not in this property group)
                 dm.pop('volume')
                 dm['data_model_version'] = "DM_2014_12_20_1747"
+
+            # Next verify that the data model matches the addon
 
             if dm['data_model_version'] != "DM_2014_12_20_1747":
                 print ( "Error: Unable to upgrade AppPropertyGroup data model to current version." )
