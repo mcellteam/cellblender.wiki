@@ -14,7 +14,7 @@ The result of this hierarchical delegation tends to be dictionaries containing p
             Green = 1.0
             Blue = 0.2
           }
-        }
+        },
         Molecule = {
           Name = "B"
           DiffusionConstant = 0
@@ -26,4 +26,10 @@ The result of this hierarchical delegation tends to be dictionaries containing p
         }
       ]
     }
+
+This dictionary is built (in code) by calling the "build_data_model_from_properties" function (method) included in each component and subcomponent in the MCell Property tree. The job of each "build_data_model_from_properties" function is to return a data structure (typically a dictionary) containing everything needed to represent that component or subcomponent. That function may, in turn, call the "build_data_model_from_properties" function of the subcomponents inside of itself (adding their returned values to its own dictionary).
+
+Once constructed (and saved), this Data Model dictionary can be used to rebuild the CellBlender Property database. As expected, this is done (in code) by calling the "build_properties_from_data_model" function also included within each component. These functions accept a data model component (typically a dictionary) and create (or fill in) the CellBlender Properties for that component. These "build_properties_from_data_model" functions also implement the "upgrade" capability by modifying ("upgrading") the data that they get through a series of patches which transform the data until it reaches the state needed to be compatible with the current version. This is typically done through a series of "if" statements checking the version number of the data and then applying both the patch and the new version number when a match is found.
+
+These two functions ("build_data_model_from_properties" and "build_properties_from_data_model") form the bulk of the work needed to support the Data Model within CellBlender. However, there is one other function that may be needed in some special cases called "check_properties_after_building". For most components, this function does nothing, but there may be cases where additional "cleanup" is needed after building the CellBlender Property database. When such cleanup is needed, it is placed in that function.
 
