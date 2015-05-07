@@ -41,7 +41,6 @@ To make this more concrete, here are those three functions for the MCellReaction
         active_rxn_index = IntProperty(name="Active Reaction Index", default=0)
         reaction_name_list = CollectionProperty(
             type=MCellStringProperty, name="Reaction Name List")
-        # plot_command = StringProperty(name="", default="")      # TODO: This may not be needed ... check on it
 
         def build_data_model_from_properties ( self, context ):
             print ( "Reaction List building Data Model" )
