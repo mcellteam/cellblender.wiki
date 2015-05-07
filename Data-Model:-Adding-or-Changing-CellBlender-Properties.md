@@ -137,12 +137,22 @@ So the adding or changing CellBlender properties involves changing the Property 
 
 At this time (May 7th, 2015) we haven't made a lot of changes to the Data Model, so there aren't good examples showing how the data model would be "upgraded" in the "build_properties_from_data_model" functions of CellBlender itself. However, the following small example shows the process in an imaginary scenario.
 
-In this example, there are 
+In this example, there are three possible data models that might be found in a .blend file:
 
-1. No data model at all
-2. A data model representing a quantity as a volume
-3. A data model representing the volume as lengths in x, y, and z.
+1. No data model at all.
+2. A data model with no volume representation at all.
+3. A data model representing a particular volume quantity as just a volume.
+4. A data model representing the previous volume quantity as lengths in x, y, and z.
 
+So the logic first checks if there is no data model (case 1 above). In that case it just adds a version number identifying a version that had no volume quantity at all - identified as DM_2014_12_20_1651.
+
+The logic then checks for any data models identified with DM_2014_12_20_1651. That version of the data model needs a volume added, so the default volume is added to the data model and the data model version is changed to DM_2014_12_20_1739.
+
+Next, the logic checks for a data model version of DM_2014_12_20_1739. That version will have a scalar volume which will need to be converted into the three lengths for x, y, and z. In this case, the cube root of the volume is used for each of the three lengths. That produces a data model version of DM_2014_12_20_1747 (which happens to be the current version).
+
+Finally, the logic verifies that the data model has, indeed, been upgraded to match the current version (DM_2014_12_20_1747). If not, then an error is displayed. Otherwise, the entries in the data model are used to copy into the current Blender properties of the addon.
+
+Here's the actual code:
 
     def build_properties_from_data_model ( self, context, dm ):
             """Convert any current or previous data model into a Blender Property representation for this version of the application"""
