@@ -74,15 +74,3 @@ To make this more concrete, here are those three functions for the MCellReaction
 
         def check_properties_after_building ( self, context ):
             print ( "check_properties_after_building not implemented for " + str(self) )
-
-        def remove_properties ( self, context ):
-            print ( "Removing all Reaction Properties..." )
-            for item in self.reaction_list:
-                item.remove_properties(context)
-            self.reaction_list.clear()
-            for item in self.reaction_name_list:
-                item.remove_properties(context)
-            self.reaction_name_list.clear()
-            self.active_rxn_index = 0
-            print ( "Done removing all Reaction Properties." )
-
