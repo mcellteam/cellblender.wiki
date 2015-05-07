@@ -27,9 +27,9 @@ The result of this hierarchical delegation tends to be dictionaries containing p
       ]
     }
 
-This dictionary is built (in code) by calling the "build_data_model_from_properties" function (method) included in each component and subcomponent in the MCell Property tree. The job of each "build_data_model_from_properties" function is to return a data structure (typically a dictionary) containing everything needed to represent that component or subcomponent. That function may, in turn, call the "build_data_model_from_properties" function of the subcomponents inside of itself (adding their returned values to its own dictionary).
+This dictionary is built (in code) by calling the "build_data_model_from_properties" function (method) included in each component and subcomponent in the MCell Property tree. The job of each "build_data_model_from_properties" function is to return a Python data structure (typically a dictionary) containing everything needed to represent that component or subcomponent. That function may, in turn, call the "build_data_model_from_properties" function of the subcomponents inside of itself (adding their returned values to its own dictionary).
 
-Once constructed (and saved), this Data Model dictionary can be used to rebuild the CellBlender Property database. As expected, this is done (in code) by calling the "build_properties_from_data_model" function also included within each component. These functions accept a data model component (typically a dictionary) and create (or fill in) the CellBlender Properties for that component. These "build_properties_from_data_model" functions also implement the "upgrade" capability by modifying ("upgrading") the data that they get through a series of patches which transform the data until it reaches the state needed to be compatible with the current version. This is typically done through a series of "if" statements checking the version number of the data and then applying both the patch and the new version number when a match is found.
+Once constructed (and saved), this Data Model dictionary can be used to rebuild the CellBlender Property database. As expected, this is done (in code) by calling the "build_properties_from_data_model" function also included within each component. These functions accept a data model component (typically a dictionary) and create (or fill in) the CellBlender Properties for that component. These "build_properties_from_data_model" functions also implement the "upgrade" capability by modifying ("upgrading") the data that they get through a series of patches which transform the data until it reaches the state needed to be compatible with the current version. This is typically done through a series of "if" statements checking the locally defined version number of the data and then applying both the patch and the new version number when a match is found.
 
 These two functions ("build_data_model_from_properties" and "build_properties_from_data_model") form the bulk of the work needed to support the Data Model within CellBlender. However, there is one other function that may be needed in some special cases called "check_properties_after_building". For most components, this function does nothing, but there may be cases where additional "cleanup" is needed after building the CellBlender Property database. When such cleanup is needed, it is placed in that function.
 
@@ -71,6 +71,62 @@ To make this more concrete, here are those three functions for the MCellReaction
                     rxn = self.reaction_list[self.active_rxn_index]
                     rxn.init_properties(context.scene.mcell.parameter_system)
                     rxn.build_properties_from_data_model ( context, r )
+
+        def check_properties_after_building ( self, context ):
+            print ( "check_properties_after_building not implemented for " + str(self) )
+
+Because MCellReactionsPropertyGroup is essentially a list of reactions, these functions manage the data model of the list itself while delegating the storage and retrieval of each reaction to the reaction objects via the "for" loop. This is typical of MCell objects that are mostly lists.
+
+Here are the 3 Data Model functions for the MCellReactionProperty itself:
+
+        def build_data_model_from_properties ( self, context ):
+            r = self
+            r_dict = {}
+            r_dict['data_model_version'] = "DM_2014_10_24_1638"
+            r_dict['name'] = r.name
+            r_dict['rxn_name'] = r.rxn_name
+            r_dict['reactants'] = r.reactants
+            r_dict['products'] = r.products
+            r_dict['rxn_type'] = r.type
+            r_dict['variable_rate_switch'] = r.variable_rate_switch
+            r_dict['variable_rate'] = r.variable_rate
+            r_dict['variable_rate_valid'] = r.variable_rate_valid
+            r_dict['fwd_rate'] = r.fwd_rate.get_expr()
+            r_dict['bkwd_rate'] = r.bkwd_rate.get_expr()
+            variable_rate_text = ""
+            if r.type == 'irreversible':
+                # Check if a variable rate constant file is specified
+                if r.variable_rate_switch and r.variable_rate_valid:
+                    variable_rate_text = bpy.data.texts[r.variable_rate].as_string()
+            r_dict['variable_rate_text'] = variable_rate_text
+            return r_dict
+
+        def build_properties_from_data_model ( self, context, dm_dict ):
+
+            # Upgrade the data model as needed
+            if not ('data_model_version' in dm_dict):
+                # Make changes to move from unversioned to DM_2014_10_24_1638
+                dm_dict['data_model_version'] = "DM_2014_10_24_1638"
+
+            if dm_dict['data_model_version'] != "DM_2014_10_24_1638":
+                print ( "Error: Unable to upgrade MCellReactionProperty data model to current version." )
+
+            self.name = dm_dict["name"]
+            self.rxn_name = dm_dict["rxn_name"]
+            self.reactants = dm_dict["reactants"]
+            self.products = dm_dict["products"]
+            self.type = dm_dict["rxn_type"]
+            self.variable_rate_switch = dm_dict["variable_rate_switch"]
+            self.variable_rate = dm_dict["variable_rate"]
+            self.variable_rate_valid = dm_dict["variable_rate_valid"]
+            self.fwd_rate.set_expr ( dm_dict["fwd_rate"] )
+            self.bkwd_rate.set_expr ( dm_dict["bkwd_rate"] )
+            # TODO: The following logic doesn't seem right ... we might want to check it!!
+            if self.type == 'irreversible':
+                # Check if a variable rate constant file is specified
+                if self.variable_rate_switch and self.variable_rate_valid:
+                    variable_rate_text = bpy.data.texts[self.variable_rate].as_string()
+                    self.store_variable_rate_text ( context, self.variable_rate, dm_dict["variable_rate_text"] )
 
         def check_properties_after_building ( self, context ):
             print ( "check_properties_after_building not implemented for " + str(self) )
