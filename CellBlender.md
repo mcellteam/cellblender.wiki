@@ -17,6 +17,7 @@ CellBlender development is supported by the NIGMS-funded (P41GM103712) National 
   * [Terminology](Terminology)
   * [libMCell](libMCell)
   * [Helpful Blender Tips](Blender-Tips)
+  * [CellBlender Data Model](CellBlender-Data-Model)
 
 # External Links #
 
