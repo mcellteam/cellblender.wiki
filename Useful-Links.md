@@ -29,3 +29,4 @@ Miscellaneous:
   * [Blender's MVC model](http://wiki.blender.org/index.php/Dev:2.5/Source/Architecture/Window_Manager) - Not "required" reading, but interesting technical information
   * [Git Documentation](http://git-scm.com/doc)
   * [MCell Quick Reference Guide](http://www.mcell.org/documentation/mcell3_qrg.xhtml)
+  * [CellBlender Data Model](CellBlender-Data-Model)
