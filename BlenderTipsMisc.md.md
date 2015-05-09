@@ -1,1 +1,1 @@
-#Blender Tips#
+#Miscellaneous Blender Tips#
