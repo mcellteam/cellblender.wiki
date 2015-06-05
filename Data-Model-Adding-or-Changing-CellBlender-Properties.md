@@ -1,7 +1,5 @@
 The Data Model is supported hierarchically throughout the CellBlender code using our object-oriented design.
 
-# NOTE: SOME OF THIS IMPLEMENTATION IS CHANGING AS OF JUNE OF 2015
-
 So the "top level" MCell object knows how to store and retrieve its own properties, and it then delegates those tasks to the subcomponents of the MCell object (molecule lists, reaction lists, etc). Those subcomponents (often lists) know how to store and retrieve their own properties and further delegate the storage/retrieval of their subcomponents to those subcomponents (individual molecules, individual reactions, etc). And those components might further delegate these tasks to their own subcomponents. The decision about delegation (or not) can be made by the designer of each component. So if the molecule component contains a list of subcomponents, those subcomponents could be stored and retrieved either directly by the molecule component or delegated. Delegation is encouraged, but the decision is up to the designer of each component.
 
 The result of this hierarchical delegation tends to be dictionaries containing primitives, lists, and other dictionaries. This might be represented as:
@@ -30,6 +28,8 @@ The result of this hierarchical delegation tends to be dictionaries containing p
     }
 
 This dictionary is built (in code) by calling the "build_data_model_from_properties" function (method) included in each component and subcomponent in the MCell Property tree. The job of each "build_data_model_from_properties" function is to return a Python data structure (typically a dictionary) containing everything needed to represent that component or subcomponent. That function may, in turn, call the "build_data_model_from_properties" function of the subcomponents inside of itself (adding their returned values to its own dictionary).
+
+# NOTE: SOME OF THIS IMPLEMENTATION IS CHANGING AS OF JUNE OF 2015
 
 Once constructed (and saved), this Data Model dictionary can be used to rebuild the CellBlender Property database. As expected, this is done (in code) by calling the "build_properties_from_data_model" function also included within each component. These functions accept a data model component (typically a dictionary) and create (or fill in) the CellBlender Properties for that component. These "build_properties_from_data_model" functions also implement the "upgrade" capability by modifying ("upgrading") the data that they get through a series of patches which transform the data until it reaches the state needed to be compatible with the current version. This is typically done through a series of "if" statements checking the locally defined version number of the data and then applying both the patch and the new version number when a match is found.
 
