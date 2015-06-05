@@ -1,5 +1,7 @@
 The Data Model is supported hierarchically throughout the CellBlender code using our object-oriented design.
 
+# NOTE: SOME OF THIS IMPLEMENTATION IS CHANGING AS OF JUNE OF 2015
+
 So the "top level" MCell object knows how to store and retrieve its own properties, and it then delegates those tasks to the subcomponents of the MCell object (molecule lists, reaction lists, etc). Those subcomponents (often lists) know how to store and retrieve their own properties and further delegate the storage/retrieval of their subcomponents to those subcomponents (individual molecules, individual reactions, etc). And those components might further delegate these tasks to their own subcomponents. The decision about delegation (or not) can be made by the designer of each component. So if the molecule component contains a list of subcomponents, those subcomponents could be stored and retrieved either directly by the molecule component or delegated. Delegation is encouraged, but the decision is up to the designer of each component.
 
 The result of this hierarchical delegation tends to be dictionaries containing primitives, lists, and other dictionaries. This might be represented as:
