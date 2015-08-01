@@ -18,6 +18,8 @@ Once all that is done, the testing is very easy. Just click each test and wait f
 
 ## Preparing to run the CellBlender Test Suite:
 
+This is a step by step recipe for setting up CellBlender for running a series of tests. Each step contains a series of actions that should be done for that step. Menu/submenu commands are separated by a forward slash, and actions are separated by a comma.
+
 1. Create a directory (folder) for your testing files and start Blender from that location.
 
 2. Start with a fresh startup file ( File/Load Factory Settings, File/Save Startup File, File/User Preferences/Save User Settings, close )
