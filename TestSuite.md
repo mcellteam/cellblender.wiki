@@ -53,4 +53,18 @@ The purpose of the infrastructure code is to make the individual test cases as c
 
 ## Adding a new test case:
 
-The easiest way to add a new test case is to simply copy one that already exists. The test cases are separated by a long line of "hash marks" (#####)
+The easiest way to add a new test case is to simply copy one that already exists. The test cases are separated from each other by a long line of "hash marks" (#####). Simply duplicate one of those blocks and make the following changes:
+
+1. Change the "group_name" to match the group you want the test to be in. A new name will create a new group.
+
+2. Change the "test_name" to a unique name within that group. This is the name that will appear on the button.
+
+3. Change the "operator_name" to a unique name (generally follow the naming pattern of other tests).
+
+4. Change the class name (follows the word "class") to be consistent with the test name you've chosen.
+
+5. If your test is going to call the "compare_mdl_with_sha1" function, be sure to change the "test_name" argument to match the "test_name" variable you chose in step 2.
+
+6. Make any other changes to the model as needed (molecules, reactions, view distance, etc).
+
+7. If you're using the "compare_mdl_with_sha1" function, run your test to get the "SHA1" of the resulting MDL files. It won't likely match the value you passed to the function, so Blender will exit after printing the SHA1 that it was expecting and the SHA1 that it computed. Copy the value that it computed and put it into the function call (assuming that you're satisfied that it's generating the proper MDL). One handy technique is to comment out the "compare_mdl_with_sha1" function when developing a test. That will allow you to run the test without Blender exiting. When you're convinced that the test is correct and it's generating the correct MDL, then you can uncomment the compare line and run it. Of course it will fail, but it will show you the proper value to copy into the call statement. Once that's done, the test will only pass if CellBlender generates MDL that matches the SHA1 that you've copied into the code. So any changes to CellBlender that break your model will fail to pass the test.
