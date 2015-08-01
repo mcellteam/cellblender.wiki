@@ -14,7 +14,7 @@ The primary goal of the CellBlender Test Suite is to make quick checks of CellBl
 
 Start by preparing to run the CellBlender Test Suite as described below (that's the hardest part). Then open the panel for the tests that you want to run ("Simple Geometry Tests" for example). Since you'll be reloading the startup file after each test, and since you don't want to have to reopen the test panel each time, simply save the startup file with the panel open. Then when you reload the startup file, it will still be open. The same is true with the "Run MCell" check box - set it and then click the "Save Startup" button.
 
-Once all that is done, the testing is very easy. Just click each test and wait for the result (question mark turns to a green check mark ... or Blender exits). After each test has passed, click the "Load Startup" button and run another test. When you've run all the tests in one group, click "Load Startup" one more time, close the panel you've been testing, open another testing panel, and save the startup file again. Then repeat the process of "Load Startup", run a test, observe results, "Load Startup", run a test, observe results, ...
+Once all that is done, the testing is very easy. Just click each test and wait for the result (question mark turns to a green check mark ... or Blender exits). After each test has passed, click the "Load Startup" button and then run another test. When you've run all the tests in one group, click "Load Startup" one more time, close the panel you've been testing, open another testing panel, and save the startup file again. Then repeat the process of "Load Startup", run a test, observe results, "Load Startup", run a test, observe results, ...
 
 ## Preparing to run the CellBlender Test Suite:
 
@@ -31,6 +31,10 @@ This is a step by step recipe for setting up CellBlender for running a series of
 5. Set Path To MCell Binary, collapse "Setup Panel", click "Save Startup" button
 
 6. Configure windows and other features/panels as desired for testing, click "Save Startup" button again.
+
+7. Open a testing group and click the "Save Startup" button
+
+8. Click each test and wait for the result (question mark turns to a green check mark ... or Blender exits). After each test has passed, click the "Load Startup" button and then run another test. When you've run all the tests in one group, click "Load Startup" one more time, close the panel you've been testing, open another testing panel, and save the startup file again. Then repeat the process of "Load Startup", run a test, observe results, "Load Startup", run a test, observe results, "Load Startup", run a test, observe results, ...
 
 ## Other Uses for the CellBlender Test Suite:
 
