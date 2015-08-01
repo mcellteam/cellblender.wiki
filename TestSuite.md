@@ -30,7 +30,7 @@ This is a step by step recipe for setting up CellBlender for running a series of
 
 5. Set Path To MCell Binary, collapse "Setup Panel", click "Save Startup" button
 
-6. Configure windows and other features as desired for testing, click "Save Startup" button again.
+6. Configure windows and other features/panels as desired for testing, click "Save Startup" button again.
 
 ## Other Uses for the CellBlender Test Suite:
 
