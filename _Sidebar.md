@@ -5,6 +5,7 @@
   * **[CellBlender Data Model](CellBlender-Data-Model)**
   * **[CellBlender Build System](CellBlender-MakeFile)**
   * **[Windows Development](WindowsDevelopment)**
+  * **[CellBlender Test Suite](TestSuite)**
   * **[Useful Links](Useful-Links)**
 
 
