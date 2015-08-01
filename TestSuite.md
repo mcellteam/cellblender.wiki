@@ -1,4 +1,4 @@
-# Steps for running the CellBlender Test Suite:
+## Steps for running the CellBlender Test Suite:
 
 1. Create a directory (folder) for your testing files and start Blender from that location.
 
