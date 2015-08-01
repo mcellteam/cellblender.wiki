@@ -4,7 +4,7 @@ The CellBlender Test Suite consists of a somewhat simple add-on designed to help
 
 The test suite works by invoking the various Blender/CellBlender operators and setting various Blender/CellBlender properties. Eventually, each test generates an MDL file which is checked against a "known good" MDL file for that test. If they match exactly (comparison of SHA1 hash), then the test passes and a green check mark appears with the word "Pass". If they don't match exactly, Blender exits immediately ... _so there is little chance of not noticing a failure!!_
 
-Each test is run by completely reinitializing the CellBlender add-on and then invoking the operators and setting the properties needed for the test. That means that CellBlender should NOT typically be enabled when running the test suite. The test suite will do that automatically for each test.
+The test suite starts each test by completely reinitializing the CellBlender add-on and then invoking the operators and setting the properties needed for the test. That means that CellBlender should NOT typically be enabled when running the test suite. The test suite will do that automatically for each test.
 
 Resetting after each test is done by reloading the startup file. In other words, the startup file should contain the desired **pre-test** configuration of Blender. That will be the configuration of windows, panels, etc that you want to have for the start of each test. All objects in the scene will be deleted by each test anyway, so it's suggested that all objects (cube, camera, lamp...) be removed before saving the startup file to eliminate any confusion. The CellBlender Test Suite panel has convenient buttons for "Load Startup" and "Save Startup" to make this easier.
 
@@ -29,3 +29,7 @@ Once all that is done, the testing is very easy. Just click each test and wait f
 5. Set Path To MCell Binary, collapse "Setup Panel", click "Save Startup" button
 
 6. Configure windows and other features as desired for testing, click "Save Startup" button again.
+
+## Other Uses for the CellBlender Test Suite:
+
+In addition to running a series of tests, the CellBlender Test Suite can be used for demonstrations and to generate starting models for additional experimentation. For example, the E.coli MinD/MinE system is available as one of the test cases. To use that model as a "baseline", simply run that case (following the steps listed above) with the "Run MCell" button disabled. That will build the entire model and it will be ready to run. Just save the blend file in the location of your choice, and open the normal CellBlender tab to make changes or run.
