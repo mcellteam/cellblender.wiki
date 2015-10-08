@@ -231,14 +231,14 @@ Note that the "build_properties_from_data_model" only needs to worry about build
 In review, each class contains 4 data model support functions:
 
 * **build_data_model_from_properties** ( self, context )
-     Build a data model from the current version of Blender's properties.
+     - Build a data model from the current version of Blender's properties.
 
 *  **build_properties_from_data_model** ( self, context, dm_dict )
-     Build Blender's properties from a current version of the data model.
+     - Build Blender's properties from a current version of the data model.
 
 *  **upgrade_data_model** ( dm )
-     Convert an older data model to the version used in this addon.
+     - Convert an older data model to the version used in this addon.
 
 *  **check_properties_after_building** ( self, context )
-     Perform consistency checks and make linkages after all properties have been built.
+     - Perform consistency checks and make linkages after all properties have been built.
 
