@@ -242,3 +242,9 @@ In review, each class contains 4 data model support functions:
 *  **check_properties_after_building** ( self, context )
      - Perform consistency checks and make linkages after all properties have been built.
 
+At least one of these 4 support functions is called when CellBlender:
+
+* Saves a .blend file
+* Loads a .blend file
+* Imports a data model
+* Exports a data model
