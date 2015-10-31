@@ -62,7 +62,7 @@ Let's take a look at the **\_\_init\_\_.py** file for XmGrace (cellblender/data_
     
 The program starts out with a simple helper function (**find_in_path**) that's used to find the program itself (xmgrace in this case) in the user's path. The next function (**get_name**) returns the name of this plotter which will be shown to the user. The **requirements_met** function ensures that the program **xmgrace** is found somewhere in the user's path.
 
-The final function is the plot function itself, and it takes two parameters:
+The final function is the **plot** function itself, and it takes two parameters:
 
 * **data_path** - path to the location of the "react_data" folder which contains plotting data files
 * **plot_spec** - generic description of the plotting requested (file names, titles, colors, etc)
@@ -77,7 +77,7 @@ If we assume that the **data_path** was "/home/project/model" then this requests
     /home/project/model/seed_00002/a.cube.dat
     /home/project/model/seed_00003/a.cube.dat
 
-In other words, the plot string will contain space-separated strings starting with "f=" followed by a relative path name for each file that needs to be plotted. As a bare minimum, the plotting program should show some rendering of the data in those 3 files. That's what's done in the following section of the XmGrace plotter:
+In other words, the plot string will contain space-separated strings starting with "**f=**" followed by a relative path name for each file that needs to be plotted. As a bare minimum, the plotting program should show some rendering of the data contained in those 3 files. That's what's done in the following section of the **XmGrace** plotter:
 
     def plot(data_path, plot_spec):
         plot_cmd = find_in_path("xmgrace")
@@ -88,9 +88,9 @@ In other words, the plot string will contain space-separated strings starting wi
     
         pid = subprocess.Popen(plot_cmd.split(), cwd=data_path)
 
-The **plot_cmd** string starts with the path to xmgrace (something like "/usr/bin/xmgrace"). The plot function then splits the command string and looks for any substrings that start with "f=". Each such file name is simply appended to the **plot_cmd** string which will eventually become the command line sent to XmGrace via the subprocess.Popen call.
+The **plot_cmd** string starts with the path to **xmgrace** (something like "/usr/bin/xmgrace"). The plot function then splits the command string and looks for any substrings that start with "**f=**". Each such file name is simply appended to the **plot_cmd** string which will eventually become the command line sent to **XmGrace** via the subprocess.Popen call.
 
-It turns out that the XmGrace plotter is fairly simple because XmGrace naturally accepts a list of file names as command line parameters. In other cases, the **\_\_init\_\_.py** program might need to launch the plotting program and then send it a series of commands to cause the plotting. Here's an slimmed down example of using the GnuPlot program for plotting:
+It turns out that the XmGrace plotter is fairly simple because XmGrace naturally accepts a list of file names as command line parameters. In other cases, the **\_\_init\_\_.py** program might need to launch the plotting program and then send it a series of commands to cause the plotting. Here's an slimmed down example of using the **GnuPlot** program for plotting:
 
     p = subprocess.Popen ( [plot_cmd, "-persist"], cwd=data_path, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE )
     
@@ -122,17 +122,17 @@ It turns out that the XmGrace plotter is fairly simple because XmGrace naturally
     p.stdin.write ( "unset multiplot\n".encode() )
     p.stdin.flush()
 
-In this example, the **\_\_init\_\_.py** program runs GnuPlot with a pipe to stdin and then sends the individual plotting commands along that pipe. This allows **\_\_init\_\_.py** to do pretty much whatever could be done manually through the GnuPlot command line interface.
+In this example, the **\_\_init\_\_.py** program runs **GnuPlot** with a pipe to stdin and then sends the individual plotting commands along that pipe. This allows **\_\_init\_\_.py** to do pretty much whatever could be done manually through the GnuPlot command line interface.
 
 ## Detailed Generic Plotting Specification
 
-The previous section described the minimal requirements for a CellBlender plotting plug-in. It must provide a name. It must provide a check of whether the current system meets its requirements. It must search a whitespace-delimited string for substrings starting with "f=" and then plot the subsequent filenames. But the Generic Plotting Specification string also contains additional information that can be used to greatly enhance the resulting plots. This section describes that additional information.
+The previous section described the minimal requirements for a CellBlender plotting plug-in. It must provide a name. It must provide a check of whether the current system meets its requirements. It must search a whitespace-delimited string for substrings starting with "**f=**" and then plot the subsequent filenames. But the Generic Plotting Specification string also contains additional information that can be used to greatly enhance the resulting plots. This section describes that additional information.
 
 ### Pages and Plots
 
     plot_spec = "f=a1.dat plot f=a2.dat page f=b1.dat plot f=b2.dat"
 
-The Generic Plotting Specification provides for the insertion of "page" and "plot" keywords to suggest the desired arrangement of the resulting plots. It's up to each plotter to decide how to interpret these keywords. In the earlier XmGrace example, you'll notice that these keywords were completely ignored when generating the command line argument to start XmGrace. On the other hand, if you look at the **mpl_plot.py** file, you'll find that the plot specification is first split by the "page" tokens into sublists (one per page). Each of those pages is then further subdivided by the "plot" token to generate separate plots within each page. Note that the precise meaning of the words "page" and "plot" are subject to interpretation by each plotting program. Some programs might implement separate pages as separate tabs in a tabbed dialog box or separate sheets in a spreadsheet. Others might represent separate pages as completely separate windows within the same program or even as separately executed programs. Alternatively, the page commands might be completely ignored. This is all up to the discretion of the person implementing any particular plotting program. The same is true for the "plot" command. Multiple files that are not separated by any plot or page commands are generally assumed to share the same axes. The insertion of a "plot" command is intended to indicate a new set of axes for subsequent files. Again, this is just a guideline, and the actual interpretation is up to the implementation.
+The Generic Plotting Specification provides for the insertion of "**page**" and "**plot**" keywords to suggest the desired arrangement of the resulting plots. It's up to each plotter to decide how to interpret these keywords. In the earlier XmGrace example, you'll notice that these keywords were completely ignored when generating the command line argument to start XmGrace. On the other hand, if you look at the **mpl_plot.py** file, you'll find that the plot specification is first split by the "**page**" tokens into sublists (one per page). Each of those pages is then further subdivided by the "**plot**" tokens to generate separate plots within each page. Note that the precise meaning of the words "page" and "plot" are subject to interpretation by each plotting program. Some programs might implement separate pages as separate tabs in a tabbed dialog box or separate sheets in a spreadsheet. Others might represent separate pages as completely separate windows within the same program or even as separately executed programs. Alternatively, the page commands might be completely ignored. This is all up to the discretion of the person implementing any particular plotting program. The same is true for the "**plot**" command. Multiple files that are not separated by any **plot** or **page** commands are generally assumed to share the same axes. The insertion of a "**plot**" command is intended to indicate a new set of axes for subsequent files. Again, this is just a guideline, and the actual interpretation is up to the implementation.
 
 With that background, we might expect that this command:
 
@@ -142,9 +142,9 @@ will generate two "pages" with a1 and a2 drawn on separate axes in the first pag
 
 ### Other Generic Plotting Commands
 
-The "Generic Plotting Commands" have evolved mostly on an "as-needed" basis. This is likely to continue, so any list might be expected to change. In general, the commands are intended to apply to apply to files that follow them. They typically remain in effect until changed.
+The "Generic Plotting Commands" have evolved mostly on an "as-needed" basis. This is likely to continue, so any list might be expected to change. In general, the commands are intended to apply to files that follow them. They typically remain in effect until changed.
 
-The following list is from an actual plot specification. These would normally be all one long string (separated by white space), but they're shown one line at a time here to make them easier to read. Note that quotes are not currently used with strings which prohibits embedded spaces in names and labels.
+The following list is from an actual plot specification generated by CellBlender. These would normally be in one long string (separated by white space), but they're shown one line at a time here to make them easier to read. Note that quotes are not currently used with string arguments which prohibits embedded spaces in names and labels.
 
 * xlabel=time(s) 
 * ylabel=count 
