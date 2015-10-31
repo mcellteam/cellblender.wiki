@@ -5,6 +5,7 @@
   * **[CellBlender Data Model](CellBlender-Data-Model)**
   * **[CellBlender Build System](CellBlender-MakeFile)**
   * **[Windows Development](WindowsDevelopment)**
+  * **[CellBlender Plotting Plug Ins](CellBlender-Plotting-Plug-Ins)**
   * **[CellBlender Test Suite](TestSuite)**
   * **[Useful Links](Useful-Links)**
 
