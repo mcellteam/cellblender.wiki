@@ -21,7 +21,7 @@ The **\_\_init\_\_.py** program contained in each subdirectory is responsible fo
 
 As mentioned above, the first two functions (**get_name** and **requirements_met**) are generally fairly simple. Sometimes the **requirements_met** function may require some hunting around to find things like a valid Python installation or a Java Virtual Machine, or a special program like XmGrace or MatLab or Excel.
 
-The function that does most of the work is the **plot** function. The plot function will get passed two values:
+The function that does most of the work is the **plot** function. The plot function will get passed two string values:
 
 * **data_path** - path to the location of the "react_data" folder which contains plotting data files
 * **plot_spec** - generic description of the plotting requested (file names, titles, colors, etc)
