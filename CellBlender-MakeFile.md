@@ -60,7 +60,7 @@ Since we have this nice list of source files in a python list already, it makes 
 ```
   python cellblender_source_info.py
 ```
-When run like that, it will print (to standard out) a list of the file names contained in the cellblender\_source\_list. This is exactly what make needs. So there's a line in the make file that does this:
+When run like that, it will not only regenerate the cellblender_id.py file, but will also print (to standard out) a list of the file names contained in the cellblender\_source\_list. This is exactly what make needs. So there's a line in the make file that does this:
 ```
   SOURCES = $(shell python cellblender_source_info.py)
 ```
