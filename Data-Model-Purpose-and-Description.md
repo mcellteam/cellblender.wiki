@@ -1,4 +1,4 @@
-A Blender ".blend" file contains what amounts to a database of the Properties used by "addon" applications (like CellBlender). When an addon changes the Properties that it uses, this can render previous .blend files incompatible.
+A Blender ".blend" file contains an internal database of the Properties used by "addon" applications (like CellBlender). When an addon changes the Properties that it uses, this can render previous .blend files incompatible.
 
 Since CellBlender makes extensive use of Blender's Property Database, we must have a mechanism to "upgrade" older .blend files whenever newer versions of CellBlender break backward compatibility via changes in our Blender Property definitions.
 
