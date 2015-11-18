@@ -7,6 +7,7 @@ The Capsule Test addon performs the following tasks:
   * Draws geometry in the 3D view based on the settings provided
   * Exports the dynamic geometry as a series of MDL files
   * Updates the MDL of the current project to use the dynamic geometry files
+  * Can read and display dynamic geometry from generated MDL files
 
 ![](https://github.com/mcellteam/cellblender.wiki.git/capsule_test.png)
 
