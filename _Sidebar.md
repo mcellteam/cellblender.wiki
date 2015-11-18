@@ -7,6 +7,7 @@
   * **[Windows Development](WindowsDevelopment)**
   * **[CellBlender Plotting Plug Ins](CellBlender-Plotting-Plug-Ins)**
   * **[CellBlender Test Suite](TestSuite)**
+  * **[CellBlender Dynamic Geometry Test](DynGeoTest)**
   * **[Useful Links](Useful-Links)**
 
 
