@@ -1,6 +1,12 @@
 ## Overview of Dynamic Geometry Test:
 
-The Dynamic Geometry Test uses the "Capsule Test" addon to generate dynamic geometry for an expanding and dividing capsule. The "Capsule Test" addon supports a number of settings to control the geometry and growth. The "Capsule Test" addon also contains some controls to support integration with CellBlender.
+The Dynamic Geometry Test uses the "Capsule Test" addon to generate dynamic geometry for an expanding and dividing capsule. The "Capsule Test" addon supports a number of settings to control the geometry and growth of the capsule. The "Capsule Test" addon also contains some controls to support integration with CellBlender.
+
+The Capsule Test addon performs the following tasks:
+
+  * Draws geometry in the 3D view based on the settings provided
+  * Exports the dynamic geometry as a series of MDL files
+  * Updates the MDL of the current project to use the dynamic geometry files
 
 ![](https://github.com/mcellteam/cellblender.wiki.git/capsule_test.png)
 
