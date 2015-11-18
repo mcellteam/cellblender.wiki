@@ -1,4 +1,8 @@
-## Dynamic Geometry Test:
+## Overview of Dynamic Geometry Test:
+
+The Dynamic Geometry Test uses the "Capsule Test" addon to generate dynamic geometry for an expanding and dividing capsule. The "Capsule Test" addon supports a number of settings to control the geometry and growth. The "Capsule Test" addon also contains some controls to support integration with CellBlender.
+
+## Steps to Run the Dynamic Geometry Test:
 
   * Start Blender with Factory Settings (may need to save startup and restart)
   * Delete everything from the Scene (a,a,x,Delete)
