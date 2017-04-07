@@ -92,3 +92,8 @@ So if a user is running any of those versions, they should be able to report one
 ```
   git log -S'### Source ID Here #####' -- cellblender_id.py
 ```
+
+Source ID's and Commit ID's of interest:
+```
+  Book: cellblender_id=ce75cdd9c7eb5374b55dfa499bf2155f3fc45595 Commit=41aff8096df24313b18bf2739b7ec8ab9aaedfda
+```
