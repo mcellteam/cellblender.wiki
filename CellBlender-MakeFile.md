@@ -95,7 +95,7 @@ So if a user is running any of those versions, they should be able to report one
 
 Source ID's and Commit ID's of interest:
 ```
-  CellBlender 1.1:
-cellblender_id=ce75cdd9c7eb5374b55dfa499bf2155f3fc45595 Commit=41aff8096df24313b18bf2739b7ec8ab9aaedfda
-  Book: cellblender_id=ce75cdd9c7eb5374b55dfa499bf2155f3fc45595 Commit=41aff8096df24313b18bf2739b7ec8ab9aaedfda
+  CellBlender 1.1 (used in Book Chapter):
+     cellblender_id=ce75cdd9c7eb5374b55dfa499bf2155f3fc45595
+     Git Commit=41aff8096df24313b18bf2739b7ec8ab9aaedfda
 ```
