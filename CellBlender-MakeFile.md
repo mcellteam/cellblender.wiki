@@ -52,7 +52,20 @@ In this example, that command will show something like this:
   Date:   Thu Sep 18 15:28:09 2014 -0700
   Reworked the panels to combine model initialization with run simulation.
 ```
-This allows us to identify the commit used to generate any version of CellBlender that any end user might report to us.
+This allows us to identify the commit used to generate any version of CellBlender that any end user might report to us ... assuming that we've run "make" before each commit. Running "make" will update the cellblender_id.py file. Failing to run "make" before a commit will result in the same "cellblender_id.py" file for more than one commit. Here's an example:
+```
+$ git log -S'101ff19d1' -- cellblender_id.py
+commit 42e307be08f8952c48613004351eb215a30a9035
+Date:   Mon Jul 13 13:46:41 2015 -0700
+
+commit 6f46e40ffa7dd532ee3b1c78cf00ca6a4c86fc3f
+Date:   Wed Jul 1 19:42:27 2015 -0700
+
+commit 18ba34c3ceb94e752d79f4dbb03723e77f26c522
+Date:   Tue Jun 23 12:02:12 2015 -0700
+```
+
+Since all 3 of those commits were made with the same cellblender_id.py file, a git search for that ID will turn up all three commits. Which one is correct? This can be resolved by refreshing (recalculating) the CellBlender ID within Blender and comparing it to the properly calculated ID for each of those commits (typically by checking each one out, and then running "make" to calculate the ID that should have been stored with the commit).
 
 Now on to the make file itself ...
 
