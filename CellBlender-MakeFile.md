@@ -111,10 +111,14 @@ Source ID's and Commit ID's of interest:
 
   CellBlender 1.0.1
      cellblender_id = 101ff19d19e96b9f3b8879725e7a2e1458d987ef
-     Git Commit = 
+     Git Commit = 18ba34c3ceb94e752d79f4dbb03723e77f26c522
+         Same CellBlender ID in Git Commit: 6f46e40ffa7dd532ee3b1c78cf00ca6a4c86fc3f
+         Same CellBlender ID in Git Commit: 42e307be08f8952c48613004351eb215a30a9035
 
   CellBlender 1.0
      cellblender_id = 656f0fec755f4db9a66a53b3064850cac5b6a33b
-     Git Commit = 
+     Git Commit = b24d1f06d01e8fb26a16e6770bcd8f973c76c605
+         Same CellBlender ID in Git Commit: ff79950fb90998d962632182ad1d2dbf53929d13
+         Same CellBlender ID in Git Commit: 18ba34c3ceb94e752d79f4dbb03723e77f26c522
 
 ```
