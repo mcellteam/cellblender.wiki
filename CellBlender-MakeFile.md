@@ -98,4 +98,6 @@ Source ID's and Commit ID's of interest:
   CellBlender 1.1 (used in Book Chapter):
      cellblender_id = ce75cdd9c7eb5374b55dfa499bf2155f3fc45595
      Git Commit = 41aff8096df24313b18bf2739b7ec8ab9aaedfda
+        Note that this same version is found in Git Commit: 681a9cc05724ea0c173e3876d90805647b33f4a5
+        But the 681a9cc0... commit contains the incorrect SHA1 of: 004e97d5a857308f5401077fa3c4c0adae9bf438
 ```
