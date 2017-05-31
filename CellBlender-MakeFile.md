@@ -99,9 +99,14 @@ Source ID's and Commit ID's of interest:
      cellblender_id = ce75cdd9c7eb5374b55dfa499bf2155f3fc45595
      Git Commit = 41aff8096df24313b18bf2739b7ec8ab9aaedfda
 
-  CellBlender 1.1 with incorrect ID
+  CellBlender 1.1 with incorrect CellBlender ID
      cellblender_id = 004e97d5a857308f5401077fa3c4c0adae9bf438
      Git Commit = 681a9cc05724ea0c173e3876d90805647b33f4a5
         This is the same code as git commit 41aff8096df24313b18bf2739b7ec8ab9aaedfda (above),
         but the CellBlender ID (SHA1) in the file doesn't match the SHA1 computed from the code.
+        This mismatch will be reported with the following warnings in the Preferences panel:
+           [Warning Icon] Blend File version doesn't match CellBlender version
+           [Nuclear Icon] [Button: Upgrade Blend File to Current Version]
+           [Warning Icon] Note: Saving this file will FORCE an upgrade!!!
+
 ```
