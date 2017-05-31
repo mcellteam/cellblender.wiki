@@ -109,4 +109,12 @@ Source ID's and Commit ID's of interest:
            [Nuclear Icon] [Button: Upgrade Blend File to Current Version]
            [Warning Icon] Note: Saving this file will FORCE an upgrade!!!
 
+  CellBlender 1.0.1
+     cellblender_id = 101ff19d19e96b9f3b8879725e7a2e1458d987ef
+     Git Commit = 
+
+  CellBlender 1.0
+     cellblender_id = 656f0fec755f4db9a66a53b3064850cac5b6a33b
+     Git Commit = 
+
 ```
