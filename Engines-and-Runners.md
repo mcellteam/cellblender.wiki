@@ -15,7 +15,9 @@ CellBlender supports different kinds of simulations (engines) run on different k
 
 The Engines and Runners API is currently designed around Python modules which can be inspected for the existence of pre-defined functions and data. The API will define both required and optional functions and data. The API will also define a priority (or search order) when multiple functions and/or data can be used to perform the same task. The priority order is typically chosen so that the higher performance options will be chosen over the lower performance options. For example, the Engine API defines 3 functions to prepare files for a series of runs. The fastest (but most complicated) function is **prepare_runs_no_data_model**. This function is expected to get all of its data from CellBlender's internal properties, so there's no need to construct and pass a data model. If this function is present in a runner, then it will be called whenever runs need to be prepared. If that function isn't present, then the second priority function **prepare_runs_data_model_no_geom** will be called. This second priority function expects a data model describing everything in the system _except_ the geometry data. This second priority function is expected to know how to get its geometry directly from Blender and CellBlender. The third priority function is **prepare_runs_data_model_full**. As its name implies, it is expecting to get all of its information (including geometry) from the data model. This will be slower since a full geometry data model must be created, but it will be considerably easier to write because it's a pure dictionary/list representation of the data.
 
-## Preliminary API functions ##
+## Preliminary API functions and data ##
+
+### Prepare Runs ###
 
     1st Priority: prepare_runs_no_data_model
     2nd Priority: prepare_runs_data_model_no_geom
