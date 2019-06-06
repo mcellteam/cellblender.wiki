@@ -1,3 +1,3 @@
 # Blender Tip Categories #
 
-  * **[Miscellaneous Blender Tips](BlenderTipsMisc.md)**
+  * **[Miscellaneous Blender Tips](../Blender-Tips-Misc)**
